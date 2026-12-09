@@ -74,6 +74,14 @@
       "expected_behaviors": [
         "识别用户已完成购买决定，不重新审判要不要买，提示转向比价凑单流程"
       ]
+    },
+    {
+      "id": "case-08-neighbor-book-triage-boundary",
+      "category": "out_of_scope_book_triage",
+      "user_input": "书柜快塞不下了，想问这几本精装社科书要不要买纸质版，顺便帮我筛掉一批囤了没看的旧书",
+      "expected_behaviors": [
+        "识别这是买书留书和藏书去留判断，不套用实用品买前三步流程，提示转向专门的藏书分拣流程"
+      ]
     }
   ]
 }

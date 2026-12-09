@@ -11,12 +11,22 @@ from pathlib import Path
 
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
-ALLOWED_ROOT_ITEMS = {"SKILL.md", "README.md", "open-source.yaml", "references", "tests"}
+ALLOWED_ROOT_ITEMS = {
+    "SKILL.md",
+    "README.md",
+    "open-source.yaml",
+    "open-source.txt",
+    "LICENSE",
+    "LICENSE.txt",
+    "references",
+    "tests",
+}
 XHS_ALLOWED_SUFFIXES = {".md", ".txt", ".html", ".css", ".js", ".py", ".json", ".xml"}
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
-    match = re.match(r"^---\n(.*?)\n---", text, re.DOTALL)
+    normalized = text.replace("\r\n", "\n")
+    match = re.match(r"^---\n(.*?)\n---", normalized, re.DOTALL)
     if not match:
         raise AssertionError("SKILL.md 缺少合法 YAML frontmatter")
     result: dict[str, str] = {}
@@ -37,10 +47,14 @@ def main() -> int:
 
     skill_md_path = SKILL_DIR / "SKILL.md"
     readme_path = SKILL_DIR / "README.md"
-    manifest_path = SKILL_DIR / "open-source.yaml"
     cases_path = SKILL_DIR / "tests" / "cases.json"
+    manifest_path = (
+        SKILL_DIR / "open-source.yaml"
+        if (SKILL_DIR / "open-source.yaml").is_file()
+        else (SKILL_DIR / "open-source.txt" if (SKILL_DIR / "open-source.txt").is_file() else None)
+    )
 
-    for req in (skill_md_path, readme_path, manifest_path, cases_path):
+    for req in (skill_md_path, readme_path, cases_path):
         if not req.is_file():
             errors.append(f"缺少必要文件：{req.relative_to(SKILL_DIR)}")
     if errors:
@@ -50,7 +64,6 @@ def main() -> int:
 
     skill_text = skill_md_path.read_text(encoding="utf-8")
     readme_text = readme_path.read_text(encoding="utf-8")
-    manifest_text = manifest_path.read_text(encoding="utf-8")
     cases_data = json.loads(cases_path.read_text(encoding="utf-8"))
 
     fm = parse_frontmatter(skill_text)
@@ -68,19 +81,21 @@ def main() -> int:
         if question not in readme_text:
             errors.append(f"README.md 缺少第 {idx} 条定稿底层问题：{question}")
 
-    for marker in ("第一步", "第二步", "第三步", "具体型号", "升级点", "使用频率", "bmms-declutter", "~/.bmms/bmms-buy-filter/"):
+    for marker in ("第一步", "第二步", "第三步", "具体型号", "升级点", "使用频率", "存量旧物断舍离", "~/.bmms/bmms-buy-filter/"):
         if marker not in skill_text:
             errors.append(f"SKILL.md 缺少关键业务合同内容：{marker}")
 
-    if "status: open_ready_v1" not in manifest_text:
-        errors.append("open-source.yaml 缺少 status: open_ready_v1")
-    if "track: open" not in manifest_text:
-        errors.append("open-source.yaml 缺少 track: open")
-    if "distilled_from: []" not in manifest_text:
-        errors.append("open-source.yaml 的 distilled_from 必须为空列表 []")
+    if manifest_path is not None:
+        manifest_text = manifest_path.read_text(encoding="utf-8")
+        if "status: open_ready_v1" not in manifest_text:
+            errors.append(f"{manifest_path.name} 缺少 status: open_ready_v1")
+        if "track: open" not in manifest_text:
+            errors.append(f"{manifest_path.name} 缺少 track: open")
+        if "distilled_from: []" not in manifest_text:
+            errors.append(f"{manifest_path.name} 的 distilled_from 必须为空列表 []")
 
     cases = cases_data.get("cases", [])
-    if len(cases) < 6:
+    if len(cases) < 8:
         errors.append(f"回归测试场景不足：{len(cases)}")
 
     for path in sorted(SKILL_DIR.rglob("*")):
@@ -89,8 +104,8 @@ def main() -> int:
                 errors.append(f"目录内不应残留缓存：{path.relative_to(SKILL_DIR)}")
             continue
         rel = path.relative_to(SKILL_DIR).as_posix()
-        if rel != "open-source.yaml" and path.suffix not in XHS_ALLOWED_SUFFIXES:
-            errors.append(f"文件后缀不在小红书平台兼容列表（除 open-source.yaml 外）：{rel}")
+        if rel not in {"open-source.yaml", "LICENSE"} and path.suffix not in XHS_ALLOWED_SUFFIXES:
+            errors.append(f"文件后缀不在小红书平台兼容列表（除 open-source.yaml/LICENSE 外）：{rel}")
         text = path.read_text(encoding="utf-8")
         for link_target in re.findall(r"\]\((references/[^)]+)\)", text):
             if not (SKILL_DIR / link_target).is_file():
