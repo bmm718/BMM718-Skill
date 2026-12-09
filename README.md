@@ -10,13 +10,14 @@ Practical agent skills for everyday life.
 
 ## 能力一览
 
-目前公开 **3 个技能**。每个技能都有独立的使用说明、工具和安装入口。
+目前公开 **4 个技能**。每个技能都有独立的使用说明、工具和安装入口。
 
 | 你想完成的事 | Skill | 使用说明 |
 |---|---|---|
 | 按用途整理文件、核对重复、隔离多余副本，继续归位和查找 | `bmms-file-steward` · [文件管家](skills/bmms-file-steward/README.md) | [打开文件管家](skills/bmms-file-steward/README.md) |
 | 把家里每台电器的说明书按型号收进来，问用法先查说明书、出故障陪你一步步排 | `bmms-home-manuals` · [全屋说明书](skills/bmms-home-manuals/README.md) | [打开全屋说明书](skills/bmms-home-manuals/README.md) |
 | 换模型后检查并优化 AGENTS 与 Skills，定位重复确认、提前停止和过度施工 | `bmms-model-fit` · [模型适配体检](skills/bmms-model-fit/README.md) | [打开模型适配体检](skills/bmms-model-fit/README.md) |
+| 对数码、家电、日用品上头想下单前，按三步挖回真实小需求、排查非购买解法并先找平替 | `bmms-buy-filter` · [管理购物欲](skills/bmms-buy-filter/README.md) | [打开管理购物欲](skills/bmms-buy-filter/README.md) |
 
 本页是整个集合的入口。各项技能的具体用法、依赖和限制在各自页面中说明。
 
@@ -30,7 +31,7 @@ Practical agent skills for everyday life.
 npx -y skills add bmm718/BMM718-Skill --skill '*' -g
 ```
 
-会安装仓库中当前公开的全部技能。目前有文件管家、全屋说明书和模型适配体检；以后新增技能，可重新执行安装并按提示更新。
+会安装仓库中当前公开的全部技能。目前有文件管家、全屋说明书、模型适配体检和管理购物欲；以后新增技能，可重新执行安装并按提示更新。
 
 ### 只安装文件管家
 
@@ -55,6 +56,14 @@ npx -y skills add bmm718/BMM718-Skill --skill bmms-model-fit -g
 ```
 
 按提示选择当前使用的 Agent，安装后刷新或重开会话。文字体检不需要额外程序；运行合成场景辅助脚本需要 Python 3.9+，只用标准库。
+
+### 只安装管理购物欲
+
+```sh
+npx -y skills add bmm718/BMM718-Skill --skill bmms-buy-filter -g
+```
+
+纯指令工作流，不需要额外脚本依赖或外部账号，支持加载本地 Skill 的 Agent 安装后刷新或重开会话即可使用。
 
 ### 手动下载
 
@@ -82,6 +91,12 @@ Skills CLI 默认向 skills.sh 发送包含仓库、Skill、Agent 等信息的�
 
 想先看建议，可补充“先只读审阅”。它会保留用户的权限和业务边界；真实模型效果需要实际测试证据，详见[模型适配体检使用说明](skills/bmms-model-fit/README.md)。
 
+安装管理购物欲后，对一件实用品上头或纠结换新时，直接对 Agent 说：
+
+> 用管理购物欲帮我筛一下：我手里这台旧款无线吸尘器续航不太行了，大促看到新款旗舰直降几百，纠结要不要换。
+
+它会围绕六个底层问题一问一答帮你把冲动拆回真实小需求，再排查是不是买东西能解决的、先找零成本或花小钱的平替办法，详见[管理购物欲使用说明](skills/bmms-buy-filter/README.md)。
+
 ## 集合与单个技能
 
 ```text
@@ -99,13 +114,18 @@ BMM718-Skill（BMMS）
     │   ├── README.md           单项使用说明
     │   ├── SKILL.md            Agent 执行指令
     │   └── references/         清单模板、真源优先级、问答模板、虚构样本
-    └── bmms-model-fit/          模型适配体检
+    ├── bmms-model-fit/          模型适配体检
+    │   ├── README.md           单项使用说明
+    │   ├── SKILL.md            Agent 执行指令
+    │   ├── agents/             宿主入口
+    │   ├── references/         验证协议与致谢
+    │   ├── scripts/            离线场景辅助工具
+    │   └── tests/              合成题库与工具测试
+    └── bmms-buy-filter/         管理购物欲
         ├── README.md           单项使用说明
         ├── SKILL.md            Agent 执行指令
-        ├── agents/             宿主入口
-        ├── references/         验证协议与致谢
-        ├── scripts/            离线场景辅助工具
-        └── tests/              合成题库与工具测试
+        ├── references/         虚构示范样例与扩展位约定
+        └── tests/              边界回归集与自检脚本
 ```
 
 ## 更新与反馈

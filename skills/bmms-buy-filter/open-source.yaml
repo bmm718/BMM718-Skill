@@ -1,0 +1,7 @@
+status: open_ready_v1
+track: open
+track_basis: "纯开源实用商品买前三步筛查流程；规则、示例与测试集均使用通用虚构场景，不含任何个人数据"
+distilled_from: []
+third_party: []
+runtime_data: ~/.bmms/bmms-buy-filter/
+first_exported: 2026-12-09
