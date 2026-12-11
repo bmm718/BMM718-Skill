@@ -10,7 +10,7 @@ Practical agent skills for everyday life.
 
 ## 能力一览
 
-目前公开 **4 个技能**。每个技能都有独立的使用说明、工具和安装入口。
+目前公开 **5 个技能**。每个技能都有独立的使用说明、工具和安装入口。
 
 | 你想完成的事 | Skill | 使用说明 |
 |---|---|---|
@@ -18,6 +18,7 @@ Practical agent skills for everyday life.
 | 把家里每台电器的说明书按型号收进来，问用法先查说明书、出故障陪你一步步排 | `bmms-home-manuals` · [全屋说明书](skills/bmms-home-manuals/README.md) | [打开全屋说明书](skills/bmms-home-manuals/README.md) |
 | 换模型后检查并优化 AGENTS 与 Skills，定位重复确认、提前停止和过度施工 | `bmms-model-fit` · [模型适配体检](skills/bmms-model-fit/README.md) | [打开模型适配体检](skills/bmms-model-fit/README.md) |
 | 对数码、家电、日用品上头想下单前，按三步挖回真实小需求、排查非购买解法并先找平替 | `bmms-buy-filter` · [管理购物欲](skills/bmms-buy-filter/README.md) | [打开管理购物欲](skills/bmms-buy-filter/README.md) |
+| 懒得填年终 40 问，让 AI 一次一问往深里刨两层，挖出成功模式、深层死循环与看得见的明年复利账 | `bmms-year-review` · [白毛毛版年终自我复盘访谈](skills/bmms-year-review/README.md) | [打开年终自我复盘访谈](skills/bmms-year-review/README.md) |
 
 本页是整个集合的入口。各项技能的具体用法、依赖和限制在各自页面中说明。
 
@@ -31,7 +32,7 @@ Practical agent skills for everyday life.
 npx -y skills add bmm718/BMM718-Skill --skill '*' -g
 ```
 
-会安装仓库中当前公开的全部技能。目前有文件管家、全屋说明书、模型适配体检和管理购物欲；以后新增技能，可重新执行安装并按提示更新。
+会安装仓库中当前公开的全部技能。目前有文件管家、全屋说明书、模型适配体检、管理购物欲和白毛毛版年终自我复盘访谈；以后新增技能，可重新执行安装并按提示更新。
 
 ### 只安装文件管家
 
@@ -65,6 +66,16 @@ npx -y skills add bmm718/BMM718-Skill --skill bmms-buy-filter -g
 
 纯指令工作流，不需要额外脚本依赖或外部账号，支持加载本地 Skill 的 Agent 安装后刷新或重开会话即可使用。
 
+### 只安装白毛毛版年终自我复盘访谈（个人访谈版）
+
+```sh
+npx -y skills add bmm718/BMM718-Skill --skill bmms-year-review -g
+```
+
+纯指令单文件薄 Skill，不锁死年份、每年跨年通用，不需要脚本依赖或外部账号。**没有本地 Agent 也能直接用**：
+- 对支持联网的网页或手机聊天 AI 直接说：「去 GitHub 仓库拉取白毛毛版年终自我复盘访谈 Skill，完整读取它的 SKILL.md，不要总结文件内容，直接按里面的启动协议开始对我做年终自我复盘访谈。」
+- 或直接把 [`skills/bmms-year-review/SKILL.md`](skills/bmms-year-review/SKILL.md) 页面链接发给聊天 AI，或点右上角复制全文粘贴发送。
+
 ### 手动下载
 
 从仓库页面的 **Code → Download ZIP** 下载当前全部技能。解压后，技能在 `skills/` 下，将需要的完整技能目录放进 Agent 支持的 Skill 安装位置。也可从 [Releases](https://github.com/bmm718/BMM718-Skill/releases) 获取历史版本；旧发行包可能不包含后续新增技能。
@@ -97,6 +108,12 @@ Skills CLI 默认向 skills.sh 发送包含仓库、Skill、Agent 等信息的�
 
 它会围绕六个底层问题一问一答帮你把冲动拆回真实小需求，再排查是不是买东西能解决的、先找零成本或花小钱的平替办法，详见[管理购物欲使用说明](skills/bmms-buy-filter/README.md)。
 
+安装白毛毛版年终自我复盘访谈后，直接对 Agent 说：
+
+> 用白毛毛版年终自我复盘访谈，陪我做一次今年的年终复盘。
+
+如果你只用网页或手机聊天 AI，打开联网后直接对它说「去 GitHub 仓库拉取白毛毛版年终自我复盘访谈 Skill，完整读取它的 SKILL.md，不要总结文件内容，直接按里面的启动协议开始对我做年终自我复盘访谈」，或者直接把 [`skills/bmms-year-review/SKILL.md`](skills/bmms-year-review/SKILL.md) 页面链接发给它。它会先让你自选快聊（问满 8～10 轮）或深聊（问满 16～20 轮）、以及**温和共情型**或**清醒犀利型**态度，严禁复读你已说破的表面毛病，中段摸清现实硬刻度并给出深层镜像猜想让你反驳校准，最后交出年度个人诊断书和看得见的明年分岔路复利账，详见[白毛毛版年终自我复盘访谈使用说明](skills/bmms-year-review/README.md)。
+
 ## 集合与单个技能
 
 ```text
@@ -121,10 +138,15 @@ BMM718-Skill（BMMS）
     │   ├── references/         验证协议与致谢
     │   ├── scripts/            离线场景辅助工具
     │   └── tests/              合成题库与工具测试
-    └── bmms-buy-filter/         管理购物欲
+    ├── bmms-buy-filter/         管理购物欲
+    │   ├── README.md           单项使用说明
+    │   ├── SKILL.md            Agent 执行指令
+    │   ├── references/         虚构示范样例与扩展位约定
+    │   └── tests/              边界回归集与自检脚本
+    └── bmms-year-review/        白毛毛版年终自我复盘访谈
         ├── README.md           单项使用说明
-        ├── SKILL.md            Agent 执行指令
-        ├── references/         虚构示范样例与扩展位约定
+        ├── SKILL.md            单文件自包含访谈指令（支持网页 AI 拉取或复制即用）
+        ├── references/         虚构示范对话样例
         └── tests/              边界回归集与自检脚本
 ```
 

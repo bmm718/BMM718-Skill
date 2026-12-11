@@ -78,7 +78,7 @@ def main() -> int:
         if marker not in skill_text:
             errors.append(f"SKILL.md 缺少关键业务合同内容：{marker}")
 
-    for readme_marker in ("用法一", "用法二", "SKILL.md", "白毛毛版年终自我复盘访谈", "快聊版", "深聊版", "分岔路"):
+    for readme_marker in ("用法一", "用法二", "SKILL.md", "白毛毛版年终自我复盘访谈", "快聊", "深聊", "温和共情", "清醒犀利", "复利账"):
         if readme_marker not in readme_text:
             errors.append(f"README.md 缺少关键使用说明：{readme_marker}")
 
